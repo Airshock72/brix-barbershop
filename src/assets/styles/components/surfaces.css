@@ -1,0 +1,123 @@
+@layer components {
+  /* "— 01 · About": small, tracked, with a neon dash. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--text-eyebrow);
+    font-weight: 600;
+    line-height: var(--text-eyebrow--line-height);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+
+    &::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--color-neon);
+      box-shadow: var(--neon-glow-soft);
+    }
+
+    &:lang(ka) {
+      letter-spacing: 0.12em;
+    }
+  }
+
+  .eyebrow-index {
+    color: var(--color-neon);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .neon-text {
+    color: #fff3f5;
+    text-shadow: var(--neon-text-shadow);
+  }
+
+  :root[data-theme='light'] .neon-text {
+    color: var(--color-neon);
+  }
+
+  /* Hollow letters with a glowing tube: the neon sign. */
+  .neon-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-neon);
+    filter: drop-shadow(0 0 6px rgba(255, 51, 85, 0.75)) drop-shadow(0 0 24px rgba(255, 51, 85, 0.4));
+  }
+
+  :root[data-theme='light'] .neon-outline {
+    filter: drop-shadow(0 0 6px rgba(214, 31, 61, 0.25));
+  }
+
+  .outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--color-line-strong);
+  }
+
+  .neon-line {
+    background: var(--color-neon);
+    box-shadow: var(--neon-glow);
+  }
+
+  .neon-dot {
+    position: relative;
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--color-neon);
+    box-shadow: var(--neon-glow);
+
+    &.is-open {
+      background: #3ddc84;
+      box-shadow: 0 0 6px rgba(61, 220, 132, 0.8), 0 0 16px rgba(61, 220, 132, 0.45);
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: inherit;
+      animation: neon-ping 2.2s var(--ease-premium) infinite;
+    }
+  }
+
+  .panel {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+  }
+
+  .hairline {
+    height: 1px;
+    background: var(--color-line);
+  }
+
+  /* SplitText wraps words and letters in these. */
+  .split-part {
+    display: inline-block;
+  }
+
+  .flicker-on {
+    animation: neon-flicker 3.2s linear 1 both;
+  }
+
+  @keyframes neon-ping {
+    0% { scale: 1; opacity: 0.7; }
+    80%, 100% { scale: 3.2; opacity: 0; }
+  }
+
+  /* Like a tube warming up: a few stutters, then steady. */
+  @keyframes neon-flicker {
+    0%, 6% { opacity: 0.08; }
+    7% { opacity: 1; }
+    8% { opacity: 0.15; }
+    10% { opacity: 0.9; }
+    11%, 14% { opacity: 0.2; }
+    15% { opacity: 1; }
+    22% { opacity: 0.55; }
+    23%, 100% { opacity: 1; }
+  }
+}

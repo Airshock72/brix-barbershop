@@ -1,0 +1,240 @@
+@custom-variant light (&:where([data-theme=light], [data-theme=light] *));
+
+@theme {
+  /* Dark is the brand default. Light values live under data-theme='light' below. */
+  --color-background: #0a0a0b;
+  --color-surface: #121214;
+  --color-surface-soft: #19191c;
+  --color-heading: #f4f1ea;
+  --color-ink: #d9d5cd;
+  /* 6.9:1 on the background: passes WCAG AA for small text. */
+  --color-ink-muted: #9b978f;
+  --color-line: rgba(244, 241, 234, 0.1);
+  --color-line-strong: rgba(244, 241, 234, 0.22);
+  --color-neon: #ff3355;
+  --color-neon-soft: #ff7a8f;
+  --color-bone: #f4f1ea;
+  --color-coal: #0a0a0b;
+  --color-danger: #ff7a8f;
+
+  /* Typography */
+  --font-display: 'Archivo Variable', 'Noto Sans Georgian Variable', sans-serif;
+  --font-body: 'Inter Variable', 'Noto Sans Georgian Variable', sans-serif;
+  --default-font-family: var(--font-body);
+
+  --text-hero: clamp(3rem, 1.4rem + 7vw, 8.5rem);
+  --text-hero--line-height: 0.9;
+  --text-section: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
+  --text-section--line-height: 0.95;
+  --text-statement: clamp(1.625rem, 1.2rem + 1.7vw, 3rem);
+  --text-statement--line-height: 1.2;
+  --text-card: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  --text-card--line-height: 1.1;
+  --text-lead: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --text-lead--line-height: 1.65;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.4;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+  --text-button: 0.875rem;
+  --text-button--line-height: 1.2;
+
+  /* Shape: small radii. This is a barbershop, not a spa. */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+  color-scheme: dark;
+
+  --neon-glow: 0 0 4px rgba(255, 51, 85, 0.9), 0 0 14px rgba(255, 51, 85, 0.6), 0 0 36px rgba(255, 51, 85, 0.35);
+  --neon-glow-soft: 0 0 10px rgba(255, 51, 85, 0.35), 0 0 28px rgba(255, 51, 85, 0.18);
+  --neon-text-shadow: 0 0 2px rgba(255, 255, 255, 0.55), 0 0 10px rgba(255, 51, 85, 0.9), 0 0 24px rgba(255, 51, 85, 0.7), 0 0 60px rgba(255, 51, 85, 0.45);
+
+  --glass: rgba(14, 14, 16, 0.66);
+  --glass-border: rgba(244, 241, 234, 0.09);
+  --field: rgba(244, 241, 234, 0.04);
+  --field-hover: rgba(244, 241, 234, 0.07);
+  --field-border: rgba(244, 241, 234, 0.14);
+  --button-bg: #f4f1ea;
+  --button-ink: #0a0a0b;
+  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --grain-opacity: 0.05;
+  --grid-line: rgba(244, 241, 234, 0.045);
+  --photo-tint: rgba(10, 10, 11, 0.25);
+
+  --container-width: 1320px;
+  --container-padding: 20px;
+  --header-height: 64px;
+  /* The header floats: its height plus the gap above it and some air below. */
+  --header-space: 92px;
+}
+
+/* Same tokens, so components need no light styles of their own. */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-background: #f3f0ea;
+  --color-surface: #ffffff;
+  --color-surface-soft: #ebe7df;
+  --color-heading: #0d0d0e;
+  --color-ink: #26241f;
+  --color-ink-muted: #5f5a52;
+  --color-line: rgba(13, 13, 14, 0.12);
+  --color-line-strong: rgba(13, 13, 14, 0.26);
+  /* Darker red: 4.6:1 on bone, so it can carry small text. */
+  --color-neon: #d61f3d;
+  --color-neon-soft: #e0485f;
+  --color-danger: #b4162f;
+
+  --neon-glow: 0 0 3px rgba(214, 31, 61, 0.55), 0 0 12px rgba(214, 31, 61, 0.28);
+  --neon-glow-soft: 0 0 10px rgba(214, 31, 61, 0.18);
+  --neon-text-shadow: 0 0 1px rgba(214, 31, 61, 0.5), 0 0 12px rgba(214, 31, 61, 0.3);
+
+  --glass: rgba(243, 240, 234, 0.72);
+  --glass-border: rgba(13, 13, 14, 0.08);
+  --field: rgba(13, 13, 14, 0.035);
+  --field-hover: rgba(13, 13, 14, 0.06);
+  --field-border: rgba(13, 13, 14, 0.16);
+  --button-bg: #0d0d0e;
+  --button-ink: #f4f1ea;
+  --shadow-card: 0 24px 60px rgba(40, 30, 20, 0.12);
+  --grain-opacity: 0.06;
+  --grid-line: rgba(13, 13, 14, 0.05);
+  --photo-tint: rgba(10, 10, 11, 0.05);
+}
+
+/* Georgian words run longer and the letters sit taller, so large headings step down and open up. */
+:root:lang(ka) {
+  --text-hero: clamp(2.375rem, 1.3rem + 4.6vw, 6rem);
+  --text-hero--line-height: 1.06;
+  --text-section: clamp(2rem, 1.4rem + 2.5vw, 3.75rem);
+  --text-section--line-height: 1.1;
+  --text-statement: clamp(1.375rem, 1.1rem + 1.2vw, 2.375rem);
+  --text-statement--line-height: 1.4;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --container-padding: 40px;
+  }
+}
+
+/* From here the side rails appear, and they live in this padding. */
+@media (width >= 80rem) {
+  :root {
+    --container-padding: 72px;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: calc(var(--container-width) + 2 * var(--container-padding));
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+@utility section-y {
+  padding-block: 72px;
+
+  @media (width >= 48rem) {
+    padding-block: 96px;
+  }
+
+  @media (width >= 80rem) {
+    padding-block: 128px;
+  }
+}
+
+/* Condensed, heavy, uppercase: barbershop signage. */
+@utility font-display-tight {
+  font-family: var(--font-display);
+  font-stretch: 72%;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+@layer base {
+  html {
+    background: var(--color-background);
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+
+  body {
+    color: var(--color-ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    color: var(--color-heading);
+    text-wrap: balance;
+  }
+
+  h1, h2 {
+    font-stretch: 72%;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-stretch: 85%;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  /* Georgian has no case, and the condensed cut is narrower: open it up a little. */
+  :is(h1, h2, h3, .font-display-tight):lang(ka) {
+    font-stretch: 80%;
+    letter-spacing: 0;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  [id] {
+    scroll-margin-top: var(--header-space);
+  }
+
+  section[id] {
+    scroll-margin-top: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-neon);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  ::selection {
+    background: var(--color-neon);
+    color: #ffffff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/*
+  Georgian stays in its everyday lowercase (Mkhedruli). Uppercasing would switch it to the Mtavruli capitals.
+  Unlayered and important, so it also beats the uppercase utilities on individual elements.
+*/
+:root:lang(ka) * {
+  text-transform: none !important;
+}

@@ -1,0 +1,249 @@
+/* The layer around and behind the content. Every part is decorative, ignores the pointer and holds still with reduced motion. */
+@layer components {
+  .ambient-grid {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .ambient-grid-inner {
+    position: relative;
+    height: 100%;
+    margin-inline: auto;
+  }
+
+  .ambient-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    overflow: hidden;
+    background: var(--grid-line);
+  }
+
+  /* A short neon spark that runs down a line now and then. */
+  .ambient-spark {
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 18vh;
+    background: linear-gradient(to bottom, transparent, var(--color-neon) 70%, #ffffff);
+    box-shadow: var(--neon-glow-soft);
+    translate: 0 -20vh;
+    animation: ambient-spark 9s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+  }
+
+  @keyframes ambient-spark {
+    0% { translate: 0 -20vh; opacity: 0; }
+    5% { opacity: 1; }
+    40% { translate: 0 110vh; opacity: 1; }
+    41%, 100% { translate: 0 110vh; opacity: 0; }
+  }
+
+  .grain {
+    position: fixed;
+    inset: -50%;
+    z-index: 70;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 640px;
+    height: 640px;
+    margin: -320px 0 0 -320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 51, 85, 0.13) 0%, rgba(255, 51, 85, 0.04) 40%, transparent 70%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    will-change: transform;
+
+    &.is-active {
+      opacity: 1;
+    }
+  }
+
+  :root[data-theme='light'] .cursor-glow {
+    background: radial-gradient(circle, rgba(214, 31, 61, 0.08) 0%, rgba(214, 31, 61, 0.02) 40%, transparent 70%);
+  }
+
+  /* Rails sit in the side padding of wide screens. */
+  .side-rail {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: 30;
+    display: none;
+    width: 44px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    pointer-events: none;
+
+    @media (width >= 80rem) {
+      display: flex;
+    }
+
+    a {
+      pointer-events: auto;
+    }
+  }
+
+  .side-rail-left {
+    left: max(10px, calc((var(--container-padding) - 44px) / 2));
+  }
+
+  .side-rail-right {
+    right: max(10px, calc((var(--container-padding) - 44px) / 2));
+  }
+
+  .rail-text {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+    white-space: nowrap;
+
+    &:lang(ka) {
+      letter-spacing: 0.12em;
+    }
+  }
+
+  .rail-track {
+    position: relative;
+    width: 1px;
+    height: 22vh;
+    background: var(--color-line-strong);
+  }
+
+  .rail-progress {
+    position: absolute;
+    inset: 0;
+    background: var(--color-neon);
+    box-shadow: var(--neon-glow-soft);
+    transform-origin: top;
+    scale: 1 0;
+  }
+
+  .rail-dot {
+    position: absolute;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    border-radius: 999px;
+    background: var(--color-neon);
+    box-shadow: var(--neon-glow);
+    translate: 0 -50%;
+  }
+
+  /* A slim barber pole: neon and bone stripes that never stop turning. */
+  .barber-pole {
+    position: relative;
+    width: 10px;
+    height: 120px;
+    overflow: hidden;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 999px;
+    background: repeating-linear-gradient(-45deg, var(--color-neon) 0 6px, transparent 6px 12px, var(--color-bone) 12px 18px, transparent 18px 24px);
+    background-size: 100% 34px;
+    box-shadow: var(--neon-glow-soft);
+    animation: barber-pole 1.6s linear infinite;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      width: 14px;
+      height: 6px;
+      margin-left: -7px;
+      border-radius: 3px;
+      background: var(--color-line-strong);
+    }
+
+    &::before { top: -3px; }
+    &::after { bottom: -3px; }
+  }
+
+  :root[data-theme='light'] .barber-pole {
+    background: repeating-linear-gradient(-45deg, var(--color-neon) 0 6px, transparent 6px 12px, #0d0d0e 12px 18px, transparent 18px 24px);
+    background-size: 100% 34px;
+  }
+
+  @keyframes barber-pole {
+    to { background-position: 0 34px; }
+  }
+
+  .rail-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    color: var(--color-ink-muted);
+    transition: color 0.25s ease, filter 0.25s ease;
+
+    &:hover {
+      color: var(--color-neon);
+      filter: drop-shadow(0 0 6px var(--color-neon));
+    }
+
+    &:focus-visible {
+      border-radius: 999px;
+    }
+  }
+
+  .floating-tool {
+    position: absolute;
+    color: var(--color-line-strong);
+    pointer-events: none;
+  }
+
+  /* One in each group carries a faint neon edge. */
+  .floating-tool.is-neon {
+    color: var(--color-neon);
+    opacity: 0.45;
+    filter: drop-shadow(0 0 6px var(--color-neon));
+  }
+}
+
+@keyframes rail-in {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* The LED tubes: near-white with a cold glow in the dark theme, faint ink in the light one. */
+.hex-line {
+  stroke: #f4f1ea;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.hex-lights {
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 14px rgba(220, 230, 255, 0.45));
+}
+
+:root[data-theme='light'] .hex-line {
+  stroke: #0d0d0e;
+  stroke-width: 2;
+}
+
+:root[data-theme='light'] .hex-lights {
+  filter: none;
+  opacity: 0.18;
+}

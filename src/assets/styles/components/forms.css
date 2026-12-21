@@ -1,0 +1,140 @@
+@layer components {
+  .form-label {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: var(--text-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+
+    &:lang(ka) {
+      letter-spacing: 0.06em;
+    }
+  }
+
+  .form-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 16px;
+    border: 1px solid var(--field-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--field);
+    color: var(--color-heading);
+    /* Below 16px, iOS zooms the page when a field gets focus. */
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: left;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+
+    &::placeholder {
+      color: var(--color-ink-muted);
+      opacity: 0.8;
+    }
+
+    &:hover {
+      background-color: var(--field-hover);
+    }
+
+    /* Transparent outline: still drawn in Windows high contrast mode, where shadows are not. */
+    &:is(:focus-visible, [aria-expanded='true']) {
+      border-color: var(--color-neon);
+      outline: 2px solid transparent;
+      box-shadow: var(--neon-glow-soft);
+    }
+
+    &[aria-invalid='true'] {
+      border-color: var(--color-danger);
+    }
+  }
+
+  textarea.form-control {
+    display: block;
+    resize: none;
+    field-sizing: content;
+    min-height: 96px;
+    max-height: 220px;
+  }
+
+  .form-error {
+    margin-top: 8px;
+    font-size: var(--text-caption);
+    color: var(--color-danger);
+  }
+
+  .form-popup {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 6px);
+    right: 0;
+    left: 0;
+    max-height: 320px;
+    padding: 6px;
+    overflow-y: auto;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    transform-origin: top;
+  }
+
+  .select-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+
+    &[data-active='true'] {
+      background: var(--field-hover);
+    }
+
+    &[aria-selected='true'] {
+      color: var(--color-neon);
+    }
+  }
+
+  /* Day and time choices. */
+  .chip {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 64px;
+    min-height: 48px;
+    padding: 8px 14px;
+    border: 1px solid var(--field-border);
+    border-radius: var(--radius-sm);
+    background: var(--field);
+    color: var(--color-ink);
+    font-size: var(--text-button);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, box-shadow 0.3s ease, scale 0.25s var(--ease-premium);
+
+    &:hover {
+      border-color: var(--color-line-strong);
+      background: var(--field-hover);
+    }
+
+    &:active {
+      scale: 0.96;
+    }
+
+    &[aria-checked='true'] {
+      border-color: var(--color-neon);
+      color: var(--color-heading);
+      box-shadow: var(--neon-glow-soft), inset 0 0 0 1px var(--color-neon);
+    }
+  }
+}

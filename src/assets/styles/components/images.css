@@ -1,0 +1,40 @@
+@layer components {
+  .image-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-soft);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: scale 1s var(--ease-premium), filter 0.6s ease;
+    }
+
+    /* A thin tint keeps photos from glowing brighter than the type. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--photo-tint);
+      pointer-events: none;
+    }
+  }
+
+  .group:hover .image-frame img,
+  .image-frame-zoom:hover img {
+    scale: 1.05;
+  }
+}
+
+/* Google's map has no dark style in an embed: invert it and pull the hue back, so it sits in the night palette. */
+@layer components {
+  :root:not([data-theme='light']) .map-frame {
+    filter: invert(0.9) hue-rotate(180deg) grayscale(0.6) contrast(0.95) brightness(0.9);
+  }
+
+  :root[data-theme='light'] .map-frame {
+    filter: grayscale(0.5) contrast(1.02);
+  }
+}

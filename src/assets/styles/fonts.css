@@ -1,0 +1,8 @@
+/*
+  Archivo (display) and Inter (body) have no Georgian glyphs, so Noto Sans Georgian covers that script in both stacks.
+  The wdth files carry the width axis, so condensed headings stay condensed in Georgian too.
+  Files are split by unicode-range: the browser downloads only the scripts a page uses.
+*/
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/noto-sans-georgian/wdth.css";
