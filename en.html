@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <link rel="icon" type="image/svg+xml" href="/brix-barbershop/favicon.svg" />
+
+    <!-- Runs before the first paint, so the page never flashes in the wrong theme. Keep in sync with src/core/theme. -->
+    <script>
+      (function () {
+        var theme = null
+        try { theme = localStorage.getItem('brix-theme') } catch (error) { /* Storage can be blocked. */ }
+        if (theme !== 'dark' && theme !== 'light') theme = 'dark'
+        document.documentElement.dataset.theme = theme
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0a0a0b' : '#f3f0ea'
+      })()
+    </script>
+
+    <!-- Georgian defaults for crawlers that do not run JavaScript. build/seo.ts writes them per page, src/hooks/useSeo.ts updates them in the browser. -->
+    <title>BRIX Barbershop | Men's haircuts &amp; beard care in Tbilisi</title>
+    <meta name="description" content="BRIX Barbershop in Tbilisi, 17/2 O. Khizanishvili St. Skin fades, classic cuts, beard sculpting and hot towel shaves. Book on WhatsApp." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Gela Lomidze" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BRIX Barbershop" />
+    <meta property="og:title" content="BRIX Barbershop | Men's haircuts &amp; beard care in Tbilisi" />
+    <meta property="og:description" content="BRIX Barbershop in Tbilisi, 17/2 O. Khizanishvili St. Skin fades, classic cuts, beard sculpting and hot towel shaves. Book on WhatsApp." />
+    <meta property="og:image" content="https://airshock72.github.io/brix-barbershop/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" id="structured-data">{"@context":"https://schema.org","@graph":[{"@type":"HairSalon","@id":"https://airshock72.github.io/brix-barbershop/#barbershop","name":"BRIX Barbershop","alternateName":["BriX Barbershop","ბრიქს"],"description":"BRIX Barbershop in Tbilisi, 17/2 O. Khizanishvili St. Skin fades, classic cuts, beard sculpting and hot towel shaves. Book on WhatsApp.","url":"https://airshock72.github.io/brix-barbershop/en","image":"https://airshock72.github.io/brix-barbershop/images/og-image.jpg","telephone":"+995 510 10 08 87","priceRange":"₾20–50","currenciesAccepted":"GEL","address":{"@type":"PostalAddress","streetAddress":"17/2 O. Khizanishvili Street","addressLocality":"Tbilisi","addressCountry":"GE"},"geo":{"@type":"GeoCoordinates","latitude":41.7948675,"longitude":44.8173094},"hasMap":"https://www.google.com/maps/place/BriX+Barbershop/@41.7948675,44.8147345,17z/data=!3m1!4b1!4m6!3m5!1s0x40446d0023334faf:0x22ab1a8a5202f3f6!8m2!3d41.7948675!4d44.8173094!16s%2Fg%2F11z9hd1zc7","sameAs":["https://www.facebook.com/p/BRIX-Barbershop-61594165795942/"],"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"20:00"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services & prices","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Custom cut","description":"A shape built around your head, hairline and style."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Scissor cut","description":"All scissors, for a softer, natural finish."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Razor cut","description":"Edges and texture finished with a straight razor."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Long haircut","description":"Keeps the length, adds shape and movement."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Buzz cut","description":"One length all over, with a clean neckline and edges."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Beard trim","description":"Length, shape and a sharp line-up."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Beard maintenance","description":"A trim with a hot towel, oil and balm."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Children's cut","description":"For younger clients, calm and quick."}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Groom package","description":"Haircut, beard and styling for the big day."}}]}},{"@type":"WebSite","@id":"https://airshock72.github.io/brix-barbershop/#website","name":"BRIX Barbershop","url":"https://airshock72.github.io/brix-barbershop/","inLanguage":["ka","en"]}]}</script>
+    <script type="module" crossorigin src="/brix-barbershop/assets/index-Di3g7OtV.js"></script>
+    <link rel="modulepreload" crossorigin href="/brix-barbershop/assets/rolldown-runtime-XKyaHtl9.js">
+    <link rel="modulepreload" crossorigin href="/brix-barbershop/assets/vendor-react-0HGsa_fJ.js">
+    <link rel="modulepreload" crossorigin href="/brix-barbershop/assets/vendor-gsap-fFbKpyM1.js">
+    <link rel="modulepreload" crossorigin href="/brix-barbershop/assets/vendor-CQp0aLyg.js">
+    <link rel="stylesheet" crossorigin href="/brix-barbershop/assets/index-CrQ0sV4v.css">
+    <link rel="canonical" href="https://airshock72.github.io/brix-barbershop/en" />
+    <link rel="alternate" hreflang="ka" href="https://airshock72.github.io/brix-barbershop/" />
+    <link rel="alternate" hreflang="en" href="https://airshock72.github.io/brix-barbershop/en" />
+    <link rel="alternate" hreflang="x-default" href="https://airshock72.github.io/brix-barbershop/" />
+    <meta property="og:url" content="https://airshock72.github.io/brix-barbershop/en" />
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
